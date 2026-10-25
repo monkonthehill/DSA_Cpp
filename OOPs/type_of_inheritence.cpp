@@ -2,7 +2,7 @@
 using namespace std;
 //------single inheritence---------//
 
-class Human {
+class Humans {
 public:
   int height;
   int age;
@@ -10,13 +10,13 @@ public:
   void speak() { cout << "speaking" << endl; }
 };
 
-class X : public Human {};
+class X : public Humans {};
 
 //--------------------------------//
 
 //------multilevel inheritence---------//
 
-class Y : public Human {};
+class Y : public Humans {};
 class Z : public Y {};
 
 //--------------------------------//
@@ -31,7 +31,7 @@ public:
 
 //------multiple inheritence---------//
 
-class Chimp : public Human, public Animal {};
+class Chimp : public Humans, public Animal {};
 
 //--------------------------------//
 
@@ -47,6 +47,6 @@ int main() {
   ch.bark();
   //this will through error due to ambigous function;
   // ch.amb();
-  ch.Human::amb();
+  ch.Humans::amb();
   ch.Animal::amb();
 }
